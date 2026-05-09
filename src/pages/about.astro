@@ -1,0 +1,214 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const values = [
+  { icon: '🎯', title: 'Quality First', desc: 'Every product goes through strict quality control before shipping.' },
+  { icon: '🌍', title: 'Global Reach', desc: 'We serve customers in 100+ countries with reliable delivery.' },
+  { icon: '🤝', title: 'Customer Focused', desc: 'Your satisfaction drives every decision we make.' },
+  { icon: '💡', title: 'Innovation', desc: 'We continuously improve our products and services.' },
+];
+
+const milestones = [
+  { year: '2020', event: 'Founded with a mission to make quality products accessible globally.' },
+  { year: '2021', event: 'Expanded to 30+ countries, reached 10,000 customers.' },
+  { year: '2022', event: 'Launched our own product line with 200+ items.' },
+  { year: '2023', event: 'Surpassed 50,000 customers worldwide, opened 3 fulfillment centers.' },
+  { year: '2024', event: 'Introduced same-day shipping for select regions, 500+ products.' },
+];
+---
+
+<BaseLayout
+  title="About Us — GlobalMart"
+  description="Learn about GlobalMart's mission to deliver premium products worldwide. Our story, values, and commitment to customer satisfaction."
+  keywords="about globalmart, our story, company values, global marketplace, team"
+>
+  <section class="section">
+    <div class="container">
+      <h1 class="page-title">About GlobalMart</h1>
+      <p class="page-subtitle">Your trusted partner for quality products, worldwide</p>
+
+      <div class="about-intro">
+        <div class="intro-text">
+          <h2>Our Mission</h2>
+          <p>
+            Founded in 2020, GlobalMart was born from a simple idea: everyone deserves access 
+            to quality products at fair prices, no matter where they live. We bridge the gap 
+            between manufacturers and customers worldwide, ensuring a seamless shopping experience 
+            from browsing to delivery.
+          </p>
+          <p>
+            Today, we serve over 50,000 happy customers across 100+ countries, with a catalog 
+            of 500+ carefully curated products. Our commitment to quality, transparency, and 
+            customer satisfaction remains at the core of everything we do.
+          </p>
+        </div>
+        <div class="intro-image">
+          <div class="image-placeholder">🏪</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">Our Values</h2>
+      <div class="values-grid">
+        {values.map((v) => (
+          <div class="value-card">
+            <span class="value-icon">{v.icon}</span>
+            <h3>{v.title}</h3>
+            <p>{v.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Our Journey</h2>
+      <div class="timeline">
+        {milestones.map((m) => (
+          <div class="timeline-item">
+            <div class="timeline-year">{m.year}</div>
+            <div class="timeline-event">{m.event}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .section {
+    padding: 4rem 2rem;
+  }
+
+  .section-alt {
+    background: #f9fafb;
+  }
+
+  .page-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-subtitle {
+    color: #6b7280;
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #111827;
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .about-intro {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .intro-text h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 1rem;
+  }
+
+  .intro-text p {
+    color: #4b5563;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+  }
+
+  .image-placeholder {
+    width: 100%;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #eff6ff, #ecfdf5);
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6rem;
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .value-card {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: #fff;
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+  }
+
+  .value-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .value-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 0.5rem;
+  }
+
+  .value-card p {
+    font-size: 0.85rem;
+    color: #6b7280;
+    line-height: 1.5;
+  }
+
+  .timeline {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .timeline-item:last-child {
+    border-bottom: none;
+  }
+
+  .timeline-year {
+    font-weight: 700;
+    color: #2563eb;
+    font-size: 1.1rem;
+    min-width: 60px;
+  }
+
+  .timeline-event {
+    color: #4b5563;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 768px) {
+    .about-intro {
+      grid-template-columns: 1fr;
+    }
+    .values-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

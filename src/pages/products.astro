@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+
+const categories = [
+  { name: 'All', href: '/products', active: true },
+  { name: 'Electronics', href: '/products#electronics' },
+  { name: 'Fashion', href: '/products#fashion' },
+  { name: 'Home & Garden', href: '/products#home' },
+  { name: 'Sports', href: '/products#sports' },
+];
+
+const products = [
+  { title: 'Wireless Earbuds Pro', description: 'Premium noise-cancelling earbuds with 30-hour battery life.', price: '$49.99', image: '🎧', href: '/products#earbuds', tag: 'Best Seller' },
+  { title: 'Smart Watch Ultra', description: 'Track fitness, monitor health, stay connected.', price: '$89.99', image: '⌚', href: '/products#watch', tag: 'New' },
+  { title: 'Portable Power Bank', description: '20000mAh fast-charging with USB-C and wireless support.', price: '$29.99', image: '🔋', href: '/products#powerbank' },
+  { title: 'LED Desk Lamp', description: 'Adjustable color temperature and brightness.', price: '$24.99', image: '💡', href: '/products#lamp', tag: 'Sale' },
+  { title: 'Mechanical Keyboard', description: 'Hot-swappable switches, RGB backlight, ergonomic design.', price: '$59.99', image: '⌨️', href: '/products#keyboard' },
+  { title: 'USB-C Hub 7-in-1', description: 'HDMI, USB 3.0, SD card reader, and more.', price: '$34.99', image: '🔌', href: '/products#hub', tag: 'Popular' },
+  { title: 'Bluetooth Speaker', description: 'Waterproof portable speaker with 360° surround sound.', price: '$39.99', image: '🔊', href: '/products#speaker' },
+  { title: 'Webcam 4K', description: 'Ultra HD webcam with auto-focus and built-in mic.', price: '$44.99', image: '📷', href: '/products#webcam', tag: 'New' },
+  { title: 'Wireless Mouse', description: 'Ergonomic design with silent clicks and long battery.', price: '$19.99', image: '🖱️', href: '/products#mouse' },
+];
+---
+
+<BaseLayout
+  title="Products — GlobalMart"
+  description="Browse our collection of premium electronics, fashion, and lifestyle products. Free worldwide shipping on all orders."
+  keywords="buy electronics online, wireless earbuds, smart watch, power bank, keyboard, global shipping"
+>
+  <section class="section">
+    <div class="container">
+      <h1 class="page-title">Our Products</h1>
+      <p class="page-subtitle">Discover quality products curated for global customers</p>
+
+      <nav class="category-nav" aria-label="Product categories">
+        {categories.map((cat) => (
+          <a href={cat.href} class:list={['category-link', { active: cat.active }]}>
+            {cat.name}
+          </a>
+        ))}
+      </nav>
+
+      <div class="product-grid">
+        {products.map((product) => (
+          <ProductCard {...product} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .section {
+    padding: 4rem 2rem;
+  }
+
+  .page-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-subtitle {
+    color: #6b7280;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+  }
+
+  .category-nav {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .category-link {
+    padding: 0.5rem 1.25rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #6b7280;
+    background: #f3f4f6;
+    transition: all 0.2s;
+  }
+
+  .category-link:hover {
+    background: #e5e7eb;
+    color: #374151;
+  }
+
+  .category-link.active {
+    background: #2563eb;
+    color: #fff;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 768px) {
+    .product-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .product-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
